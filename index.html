@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statex IDC</title>
+    <link rel="icon" href="./global assets/Images/logo.svg">
+    <!-- <title>Mathurams Engineering IDC</title>/ -->
+	<!-- <meta name="description" content="">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="">
+    <meta name="twitter:description" content="">
+    <meta name="twitter:image" content=""> -->
+    <title></title>
+
+<meta name="description"
+      content="">
+
+<meta name="twitter:card" content="summary_large_image">
+
+<meta name="twitter:title"
+      content="">
+
+<meta name="twitter:description"
+      content="">
+
+<meta name="twitter:image"
+      content="./global assets/Images/logo.svg">
+    <link rel="icon" href="./global assets/Images/logo.svg">
+    <link rel="preload" href="./global assets/Images/logo.svg" as="image" type="image/svg+xml" fetchpriority="high">
+    <style>
+        * {
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+        }
+
+        @media screen and (min-width: 992px) {
+            body {
+                overflow: hidden;
+            }
+        }
+
+        #content {
+            width: 100%;
+            margin: 0 auto;
+            visibility: hidden;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        #content.visible {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        #content object {
+            width: 100%;
+            height: 100%;
+            border: none;
+            min-height: 90vh;
+        }
+        /* ==================== CLEAN BUCKET CONTAINERS PRELOADER (MATCHING IMAGE) ==================== */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999999999;
+            overflow: hidden;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            color: #1a202c;
+        }
+
+        .preloader-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 580px;
+            padding: 20px;
+        }
+
+        /* Hero Image with Circular Arc Container */
+        .image-stage {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            max-width: 90vw;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Circular Loading Arc around the buckets - Clean, sharp, no blur/shadow */
+        .arc-loader-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .arc-track {
+            fill: none;
+            stroke: rgba(230, 30, 42, 0.08);
+            stroke-width: 5;
+        }
+
+        .arc-progress {
+            fill: none;
+            stroke: #E61E2A;
+            stroke-width: 5;
+            stroke-linecap: round;
+        }
+
+        .arc-dot {
+            fill: #E61E2A;
+        }
+
+        /* Central Buckets Image - Reduced size, crisp without drop-shadow */
+        .buckets-img-wrap {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .buckets-img {
+            width: 100%;
+            height: auto;
+            max-width: 250px;
+            object-fit: contain;
+            display: block;
+            animation: bucketFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes bucketFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Typography - Moved down cleanly below the circle */
+        .loader-info {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            margin-top: 36px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .loader-title {
+            font-size: 28px;
+            font-weight: 500;
+            color: #212531;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 2px;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .loader-percent-badge {
+            font-size: 16px;
+            font-weight: 700;
+            color: #E61E2A;
+            margin-left: 8px;
+            /* background: rgba(230, 30, 42, 0.08); */
+            padding: 2px 10px;
+            /* border-radius: 999px; */
+        }
+
+        .loader-subtitle {
+            font-size: 14px;
+            color: #718096;
+            margin-top: 6px;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        /* Red Indicator Dots */
+        .loading-dots {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: #E61E2A;
+            opacity: 0.15;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .dot.active {
+            opacity: 1;
+            transform: scale(1.15);
+        }
+
+        .fade-out {
+            opacity: 0 !important;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ==================== CLEAN BUCKET CONTAINERS PRELOADER (IMAGE THEME) ==================== -->
+    <div id="preloader">
+        <div class="preloader-card">
+           
+            <div class="image-stage">
+          
+                <svg class="arc-loader-svg" viewBox="0 0 320 320">
+                    <defs>
+                        <linearGradient id="arcGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                            <stop offset="0%" stop-color="#ff7582" />
+                            <stop offset="60%" stop-color="#E61E2A" />
+                            <stop offset="100%" stop-color="#b80c18" />
+                        </linearGradient>
+                    </defs>
+               
+                    <circle class="arc-track" cx="160" cy="160" r="140" />
+                   
+                    <circle id="arcProgress" class="arc-progress" cx="160" cy="160" r="140" stroke-dasharray="879.64" stroke-dashoffset="879.64" transform="rotate(-90 160 160)" />
+
+                    <circle id="arcDot" class="arc-dot" cx="160" cy="20" r="6" />
+                </svg>
+
+            
+
+            </div>
+
+
+            <div class="loader-info">
+                <h2 class="loader-title">
+                    Loading...
+                    <span class="loader-percent-badge" id="loader-percent">1%</span>
+                </h2>
+                <p class="loader-subtitle">Building a better tomorrow</p>
+
+           
+                <div class="loading-dots" id="loadingDots">
+                    <span class="dot active"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                    <span class="dot"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="content"></div>
+
+    <script>
+        const preloader = document.getElementById("preloader");
+        const contentDiv = document.getElementById("content");
+        const percentText = document.getElementById("loader-percent");
+        const arcProgress = document.getElementById("arcProgress");
+        const arcDot = document.getElementById("arcDot");
+        const dots = document.querySelectorAll(".loading-dots .dot");
+
+        // ── State ────────────────────────────────────────────────────────────
+        let currentProgress  = 1;   // displayed value (animated)
+        let imageRatio       = 0;   // 0→1, actual loaded/total from child frame
+        let allImagesLoaded  = false; // true when assetsLoaded fires
+        let isFullyReady     = false; // true when contentReady fires (DOM ready)
+        let contentShown     = false;
+        let progressFrame    = null;
+
+        // Circular arc calculations (radius = 140, circumference = 2 * PI * 140 = 879.6459)
+        const ARC_R = 140;
+        const ARC_CIRCUMFERENCE = 2 * Math.PI * ARC_R;
+
+        // ── Render ───────────────────────────────────────────────────────────
+        function renderProgress() {
+            const v = Math.min(100, Math.max(1, Math.floor(currentProgress)));
+            if (percentText) percentText.textContent = `${v}%`;
+
+            const fraction = v / 100;
+
+            // SVG Circular Arc fill (from 0% to 100%)
+            if (arcProgress) {
+                const offset = ARC_CIRCUMFERENCE * (1 - fraction);
+                arcProgress.style.strokeDashoffset = `${offset.toFixed(2)}`;
+            }
+
+            // Move leading red dot along circle (starts at top: -90 deg or -PI/2)
+            if (arcDot) {
+                const angleRad = (fraction * 2 * Math.PI) - (Math.PI / 2);
+                const dotX = 160 + ARC_R * Math.cos(angleRad);
+                const dotY = 160 + ARC_R * Math.sin(angleRad);
+                arcDot.setAttribute("cx", dotX.toFixed(2));
+                arcDot.setAttribute("cy", dotY.toFixed(2));
+            }
+
+            // Step through red indicator dots (6 dots total)
+            if (dots && dots.length > 0) {
+                const activeIndex = Math.min(dots.length - 1, Math.floor(fraction * dots.length));
+                dots.forEach((dot, idx) => {
+                    if (idx <= activeIndex) {
+                        dot.classList.add("active");
+                    } else {
+                        dot.classList.remove("active");
+                    }
+                });
+            }
+        }
+        renderProgress();
+
+        // ── Target calculation ────────────────────────────────────────────────
+        // Maps the current state into the target % the animation should chase.
+        function getTarget() {
+            if (isFullyReady)     return 100;   // everything done → go to 100
+            if (allImagesLoaded)  return 99;    // images done, waiting for DOM → sit at 99
+            // 1 % → 90 % proportional to real image-load ratio
+            return Math.max(1, Math.min(90, Math.round(1 + imageRatio * 89)));
+        }
+
+        // ── Animation loop ────────────────────────────────────────────────────
+        function updateProgressLoop() {
+            if (contentShown) return;
+
+            const target = getTarget();
+
+            if (target >= 100) {
+                // Final sprint to 100
+                const step = Math.max(0.5, (100 - currentProgress) * 0.08);
+                currentProgress = Math.min(100, currentProgress + step);
+                renderProgress();
+                if (currentProgress >= 100) { showContent(); return; }
+
+            } else if (currentProgress < target) {
+                // Chase the target – speed varies by zone
+                const diff = target - currentProgress;
+
+                let speed;
+                if (currentProgress < 90) {
+                    // 1 → 90 : proportional to image loading, relatively quick chase
+                    speed = Math.max(0.05, diff * 0.12);
+                } else if (currentProgress < 95) {
+                    // 90 → 95 : slightly faster
+                    speed = Math.max(0.04, diff * 0.08);
+                } else {
+                    // 95 → 99 : very slow crawl
+                    speed = Math.max(0.005, diff * 0.02);
+                }
+                currentProgress = Math.min(target, currentProgress + speed);
+
+            } else if (!allImagesLoaded && currentProgress < 89) {
+                // Minimum crawl so bar is never frozen while images are in-flight
+                const crawl = currentProgress < 60 ? 0.08 : 0.03;
+                currentProgress = Math.min(89, currentProgress + crawl);
+
+            } else if (allImagesLoaded && !isFullyReady && currentProgress < 99) {
+                // Images done but DOM not signalled yet – drift very slowly to 99
+                currentProgress = Math.min(99, currentProgress + 0.01);
+            }
+            // else: sit exactly at target, no movement
+
+            renderProgress();
+            progressFrame = requestAnimationFrame(updateProgressLoop);
+        }
+
+        progressFrame = requestAnimationFrame(updateProgressLoop);
+
+        // ── Show content ──────────────────────────────────────────────────────
+        function showContent() {
+            if (contentShown) return;
+            contentShown = true;
+            contentDiv.classList.add("visible");
+            preloader.classList.add("fade-out");
+            setTimeout(() => { preloader.style.display = "none"; }, 800);
+        }
+
+        // ── Load iframe ───────────────────────────────────────────────────────
+        function load_home() {
+            const folderPath = 'For_Desc/index.html';
+            const height = window.innerWidth <= 480 ? '90.5vh' : '100vh';
+            contentDiv.innerHTML =
+                '<object type="text/html" data="' + folderPath +
+                '" style="width:100%;height:' + height + ';border:none;"></object>';
+
+            // Hard safety fallback – if child never signals, open after 60 s
+            setTimeout(() => { isFullyReady = true; }, 60000);
+        }
+
+        // ── Message listener ──────────────────────────────────────────────────
+        window.addEventListener("message", function (event) {
+            if (!event.data || !event.data.action) return;
+
+            // Actual image-load ratio from child frame (0 → 1)
+            if (event.data.action === "loadProgress") {
+                const ratio = Number(event.data.ratio);
+                if (Number.isFinite(ratio) && ratio >= 0) {
+                    imageRatio = Math.min(1, Math.max(imageRatio, ratio)); // never go backwards
+                }
+            }
+
+            // All images in child frame finished loading
+            if (event.data.action === "assetsLoaded") {
+                imageRatio     = 1;
+                allImagesLoaded = true;
+            }
+
+            // Child frame DOM / window fully ready
+            if (event.data.action === "contentReady") {
+                imageRatio      = 1;
+                allImagesLoaded = true;
+                isFullyReady    = true;
+            }
+
+            // Fullscreen toggle
+            if (event.data.action === "toggleFullscreen") {
+                if (!document.fullscreenElement) {
+                    contentDiv.requestFullscreen?.() || contentDiv.webkitRequestFullscreen?.();
+                } else {
+                    document.exitFullscreen?.();
+                }
+            }
+        });
+
+        window.onload = load_home;
+
+        // ── Keyboard navigation ───────────────────────────────────────────────
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft' ||
+                e.key === 'ArrowDown'  || e.key === 'ArrowUp') {
+                e.preventDefault();
+            }
+            if (e.target.matches('input, textarea')) return;
+            const objectEl = document.querySelector('#content object');
+            if (!objectEl) return;
+            switch (e.key) {
+                case 'ArrowRight':
+                case 'ArrowDown':
+                    objectEl.contentWindow.postMessage({ action: 'flipNext' }, '*'); break;
+                case 'ArrowLeft':
+                case 'ArrowUp':
+                    objectEl.contentWindow.postMessage({ action: 'flipPrev' }, '*'); break;
+                case 'Home':
+                    objectEl.contentWindow.postMessage({ action: 'flipFirst' }, '*'); break;
+                case 'End':
+                    objectEl.contentWindow.postMessage({ action: 'flipLast' }, '*'); break;
+            }
+        });
+    </script>
+</body>
+</html>
+
