@@ -4244,7 +4244,7 @@ a img,
     box-shadow: none !important;
   }
   .product-modal-actions {
-    bottom: 2vw !important;
+    bottom: 0.5vw !important;
     right: 2.5vw !important;
     gap: 0.8vw !important;
   }
